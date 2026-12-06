@@ -37,10 +37,25 @@ shipped prebuilt inside the package, so end users only need Python.
 
 ### Changelog
 
-- 12.10.26: (0.6.0)
-    - To be added
+- 06.12.26: (0.6.0)
+    - Feature: Keep screen awake while a brew is running (Prevents device sleep during active brewing).
+    - Feature: Replace WebSocket by HTTP long-polling (GET /events) for better compatibility and reduced resource usage.
+    - Maintenance: Migrate build tooling from Create React App to Vite 8 for faster builds and improved development experience.
+    - Maintenance: Replace CRA test setup with Vitest for improved testing performance.
+    - Maintenance: Upgrade to React 19.2.3 and Material-UI 7.3.6 with comprehensive code adaptation.
+    - Maintenance: Use alternative react-smooth-dnd package (@deepanmano/react-smooth-dnd) for compatibility reasons.
+    - Maintenance: Trim dependencies and clean npm audit findings.
+    - Maintenance: Stop tracking build artifacts in git repository.
+    - Bugfix: Fix CustomSVG image className handling.
+    - Bugfix: Evaluate path expressions without eval for improved security.
+    - Bugfix: Fix dev proxy swallowing static assets whose path starts with an API prefix.
+    - Bugfix: Fix poller reset and reload behavior.
+    - Bugfix: Prevent undefined props errors in FermenterStep widget when recipe is available but props can't be loaded.
+    - Bugfix: Prevent undefined property errors in DashboardLayer when cookies are active for dashboards.
+    - Bugfix: Poll /events at most once per second to reduce server load.
+    - Bugfix: Poll again only once after full reload to ensure proper state synchronization.
 
-- 06.01.25: (0.5.0)
+- 06.01.26: (0.5.0)
     - Fix: Change svg display when different svg is selected in draggable mode.
     - Maintenance: Usage of React 19.2.3 and Materialui 7.3.6 incl. code adaption.
     - Maintenance: Add checks for mounted elements/Hooks in Dashboard to prevent potential memory leaks.
