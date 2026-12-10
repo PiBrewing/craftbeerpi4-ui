@@ -5,7 +5,7 @@ import { useActor, useActorType, useCBPi } from "../../data";
 import { useDraggable, useModel } from "../DashboardContext";
 import MoreVertIcon from "@mui/icons-material/MoreVert";
 import { actorapi } from "../../data/actorapi";
-import PropsEdit from "../../util/PropsEdit";
+import PropsEdit, { initialProps } from "../../util/PropsEdit";
 import { ListItemButton, Tooltip} from "@mui/material";
 import BoltIcon from '@mui/icons-material/Bolt';
 import LinearProgress from '@mui/material/LinearProgress';
@@ -14,7 +14,7 @@ import LinearProgress from '@mui/material/LinearProgress';
 
 const PowerDialog = ({ onClose, actor, open, type }) => {
   //console.log(type)
-  const [powervalue, setPowerValue] = useState(actor?.power || 100);
+  const [powervalue, setPowerValue] = useState(actor?.power ?? 100);
   const [powerminval, setPowerMinval] = useState(0);
   const [powermaxval, setPowerMaxval] = useState(100);
   const [powermarks, setPowerMarks] = useState(
@@ -179,7 +179,13 @@ const PowerDialog = ({ onClose, actor, open, type }) => {
 
 
 const ButtonActionPropsDialog = ({ action = {}, config, open, onClose, onSubmit }) => {
-  const [props, setProps] = useState({});
+  const [props, setProps] = useState(() => initialProps(action?.parameters));
+
+  useEffect(() => {
+    if (open) {
+      setProps(initialProps(action?.parameters));
+    }
+  }, [open, action]);
 
   const onChangeProps = (name, value) => {
     setProps({ ...props, [name]: value });
@@ -192,7 +198,7 @@ const ButtonActionPropsDialog = ({ action = {}, config, open, onClose, onSubmit 
       <DialogContent>
         <DialogContentText id="alert-dialog-description">
           <Grid container spacing={3}>
-            <PropsEdit config={action.parameters} onChange={onChangeProps} props={props} />
+            <PropsEdit config={action.parameters} onChange={onChangeProps} data={props} />
           </Grid>
         </DialogContentText>
       </DialogContent>

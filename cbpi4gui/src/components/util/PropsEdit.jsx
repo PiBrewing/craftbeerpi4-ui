@@ -33,23 +33,23 @@ const PropsEdit = ({ config, onChange = () => {}, data={}}) => {
   }
   
   const render_input = (item) => {
-   
+    const val = data[item.label] ?? "";
     switch (item.type) {
       case "select":
         //console.log(1,item.description)
-        return <SelectInput description={item.description} label={item.label} options={item.options} value={data[item.label]} onChange={(e) => onChange(item.label, e.target.value)} />;
+        return <SelectInput description={item.description} label={item.label} options={item.options} value={val} onChange={(e) => onChange(item.label, e.target.value)} />;
       case "kettle":
-        return <KettleSelect description={item.description} value={data[item.label]} onChange={(e) => onChange(item.label, e.target.value)} />;
+        return <KettleSelect description={item.description} value={val} onChange={(e) => onChange(item.label, e.target.value)} />;
       case "fermenter":
-        return <FermenterSelect description={item.description} value={data[item.label]} onChange={(e) => onChange(item.label, e.target.value)} />;
+        return <FermenterSelect description={item.description} value={val} onChange={(e) => onChange(item.label, e.target.value)} />;
       case "sensor":
-        return <SensorSelect description={item.description} value={data[item.label]} onChange={(e) => onChange(item.label, e.target.value)} />;
+        return <SensorSelect description={item.description} value={val} onChange={(e) => onChange(item.label, e.target.value)} />;
       case "actor":
-        return <ActorSelect description={item.description} value={data[item.label]} onChange={(e) => onChange(item.label, e.target.value)} />;
+        return <ActorSelect description={item.description} value={val} onChange={(e) => onChange(item.label, e.target.value)} />;
       case "number":
-        return <TextField variant="standard" helperText={item.description}  value={data[item.label]} onChange={(e) => onChange(item.label, e.target.value)} type="number" label={item.label} fullWidth/>;
+        return <TextField variant="standard" helperText={item.description}  value={val} onChange={(e) => onChange(item.label, e.target.value)} type="number" label={item.label} fullWidth/>;
       default:
-        return <TextField variant="standard" helperText={item.description} value={data[item.label]} onChange={(e) => onChange(item.label, e.target.value)} label={item.label} fullWidth/>;
+        return <TextField variant="standard" helperText={item.description} value={val} onChange={(e) => onChange(item.label, e.target.value)} label={item.label} fullWidth/>;
     }
   };
 
@@ -62,6 +62,19 @@ const PropsEdit = ({ config, onChange = () => {}, data={}}) => {
       ))}
     </>
   );
+};
+
+export const initialProps = (config) => {
+  const draft = {};
+  (config || []).forEach((item) => {
+    if (!item || !item.label) {
+      return;
+    }
+    if (item.default_value !== null && item.default_value !== undefined) {
+      draft[item.label] = item.default_value;
+    }
+  });
+  return draft;
 };
 
 export default PropsEdit;
